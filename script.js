@@ -9,25 +9,33 @@
     });
   }
 
+  var PHOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>사진</span>';
+
   function renderNews(list) {
-    var ul = document.getElementById("news-list");
-    if (!ul) return;
+    var box = document.getElementById("news-list");
+    if (!box) return;
     list = (list || []).slice().sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date));
     });
     if (!list.length) {
-      ul.innerHTML = '<li class="empty">아직 등록된 소식이 없습니다.</li>';
+      box.innerHTML = '<p class="nempty">아직 등록된 소식이 없습니다.</p>';
       return;
     }
-    ul.innerHTML = list.map(function (n, i) {
+    box.innerHTML = list.map(function (n) {
       var cls = TAGS[n.tag] || "notice";
+      var img = n.image
+        ? '<img src="' + esc(n.image) + '" alt="' + esc(n.alt || n.title) + '" loading="lazy">'
+        : PHOTO;
       var title = n.link
-        ? '<a href="' + esc(n.link) + '" target="_blank" rel="noopener" style="color:inherit">' + esc(n.title) + "</a>"
+        ? '<a class="nlink" href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>"
         : esc(n.title);
-      return '<li' + (i === 0 ? ' class="top"' : "") + '>' +
-        '<span class="date">' + esc(n.date) + "</span>" +
-        '<span class="ntag ' + cls + '">' + esc(n.tag) + "</span>" +
-        '<p class="ntitle">' + title + "</p></li>";
+      return '<article class="ncard">' +
+        '<div class="nimg">' + img + "</div>" +
+        '<div class="nbody">' +
+        '<p class="nmeta"><span class="ntag ' + cls + '">' + esc(n.tag) + '</span><span class="date">' + esc(n.date) + "</span></p>" +
+        "<h3>" + title + "</h3>" +
+        (n.desc ? '<p class="ndesc">' + esc(n.desc) + "</p>" : "") +
+        "</div></article>";
     }).join("");
   }
 
@@ -47,7 +55,7 @@
     }
     root.querySelectorAll(".hero .aff, .hero h1, .hero .intro, .hero .btns").forEach(function (el, i) { mark(el, i * step); });
     root.querySelectorAll(".head, .foot").forEach(function (el) { mark(el, 0); });
-    root.querySelectorAll(".three, .news, .join").forEach(function (g) {
+    root.querySelectorAll(".three, .ngrid, .join").forEach(function (g) {
       Array.prototype.forEach.call(g.children, function (el, i) { mark(el, (mobile ? Math.min(i, 2) : Math.min(i, 5)) * step); });
     });
     root.classList.add("reveal-on");
@@ -64,7 +72,7 @@
     .then(renderNews)
     .catch(function () {
       var ul = document.getElementById("news-list");
-      if (ul) ul.innerHTML = '<li class="empty">소식을 불러오지 못했습니다.</li>';
+      if (ul) ul.innerHTML = '<p class="nempty">소식을 불러오지 못했습니다.</p>';
     })
     .then(setupReveal);
 })();
