@@ -16,6 +16,7 @@
       .replace(/==(.+?)==/g, "<mark>$1</mark>");
   }
 
+  var PIN = '<span class="npin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>고정</span>';
   var PHOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>사진</span>';
 
   function renderNews(list) {
@@ -39,10 +40,10 @@
       var title = n.link
         ? '<a class="nlink" href="' + esc(n.link) + '" target="_blank" rel="noopener">' + fmt(n.title) + "</a>"
         : fmt(n.title);
-      return '<article class="ncard">' +
+      return '<article class="ncard' + (n.pin === true ? " pinned" : "") + '">' +
         '<div class="nimg">' + img + "</div>" +
         '<div class="nbody">' +
-        '<p class="nmeta"><span class="ntag ' + cls + '">' + esc(n.tag) + '</span><span class="date">' + esc(n.date) + "</span></p>" +
+        '<p class="nmeta">' + (n.pin === true ? PIN : "") + '<span class="ntag ' + cls + '">' + esc(n.tag) + '</span><span class="date">' + esc(n.date) + "</span></p>" +
         "<h3>" + title + "</h3>" +
         (n.desc ? '<p class="ndesc">' + fmt(n.desc) + "</p>" : "") +
         "</div></article>";
