@@ -163,3 +163,4 @@ html{scroll-behavior:smooth}
 .licon .fill,.cicon .fill{fill:currentColor}
 .cicon{display:block;margin:0 auto 22px;width:52px;height:52px;fill:none;stroke:#fff;color:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .person .exp{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--navy);font-weight:600}
+.ntag.paper{background:#E6F6EF;color:#16794C}

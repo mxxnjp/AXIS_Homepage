@@ -1,7 +1,7 @@
 // 1) 소식 불러오기: news.json을 읽어 날짜 최신순으로 표시하고, 가장 최근 소식을 맨 위 카드로 강조합니다.
 // 2) 스크롤 등장 애니메이션: 화면에 처음 들어올 때 한 번만 아래에서 위로 나타납니다.
 (function () {
-  var TAGS = { "수상": "award", "출전": "event", "공지": "notice" };
+  var TAGS = { "수상": "award", "논문": "paper", "출전": "event", "공지": "notice" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
