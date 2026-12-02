@@ -21,7 +21,10 @@
   function renderNews(list) {
     var box = document.getElementById("news-list");
     if (!box) return;
+    // "pin": true 인 소식을 맨 앞에 두고, 그 안에서는 각각 날짜 최신순으로 정렬합니다.
     list = (list || []).slice().sort(function (a, b) {
+      var pa = a.pin === true ? 1 : 0, pb = b.pin === true ? 1 : 0;
+      if (pa !== pb) return pb - pa;
       return String(b.date).localeCompare(String(a.date));
     });
     if (!list.length) {
