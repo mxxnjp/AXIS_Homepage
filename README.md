@@ -2,6 +2,8 @@
 
 한국외국어대학교 글로벌캠퍼스 AI데이터융합학부 학술학회 AXIS의 소개 페이지입니다.
 
+🔗 **홈페이지: https://mxxnjp.github.io/AXIS_Homepage/**
+
 ## 파일 구성
 
 | 파일 | 내용 |
