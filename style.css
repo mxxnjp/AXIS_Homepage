@@ -126,3 +126,8 @@ html{scroll-behavior:smooth}
 .nempty{grid-column:auto}
 .ncard strong{font-weight:800;color:var(--navy)}
 .ncard mark{background:none;color:var(--accent);font-weight:700}
+
+/* members: two cards, join: info only */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.join{grid-template-columns:1fr;max-width:760px}

@@ -92,7 +92,7 @@
     }
     root.querySelectorAll(".hero .aff, .hero h1, .hero .intro, .hero .btns").forEach(function (el, i) { mark(el, i * step); });
     root.querySelectorAll(".head, .foot").forEach(function (el) { mark(el, 0); });
-    root.querySelectorAll(".three, .four, .ngrid, .join").forEach(function (g) {
+    root.querySelectorAll(".three, .four, .two, .ngrid, .join").forEach(function (g) {
       Array.prototype.forEach.call(g.children, function (el, i) { mark(el, (mobile ? Math.min(i, 2) : Math.min(i, 5)) * step); });
     });
     root.classList.add("reveal-on");
