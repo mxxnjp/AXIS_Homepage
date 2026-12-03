@@ -17,7 +17,18 @@
   }
 
   var PIN = '<span class="npin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>고정</span>';
-  var PHOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>사진</span>';
+  // 사진이 없을 때 쓰는 커버: 태그별 아이콘 + 큰 글자("cover" 값, 없으면 태그 이름)
+  var COVER_ICON = {
+    award: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5v1.5A3 3 0 0 0 7.5 10.5M17 6h2.5v1.5a3 3 0 0 1-3 3"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/>',
+    paper: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16h7"/>',
+    event: '<path d="M5 21V4"/><path d="M5 4.5h12.5l-2.5 4 2.5 4H5"/>',
+    notice: '<path d="M3.5 10.2 14.5 5v14L3.5 13.8z"/><path d="M6.2 14.6 7.6 19.5h2.6l-1.2-4.2"/><path d="M18 8.6l2.4-2M18.6 12h3M18 15.4l2.4 2"/>'
+  };
+  function cover(n, cls) {
+    return '<div class="ncover ' + cls + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24">' + (COVER_ICON[cls] || COVER_ICON.notice) + "</svg>" +
+      '<span class="ncover-t">' + esc(n.cover || n.tag) + "</span></div>";
+  }
 
   function renderNews(list) {
     var box = document.getElementById("news-list");
@@ -36,12 +47,12 @@
       var cls = TAGS[n.tag] || "notice";
       var img = n.image
         ? '<img src="' + esc(n.image) + '" alt="' + esc(String(n.alt || n.title).replace(/\*\*|==/g, "")) + '" loading="lazy">'
-        : PHOTO;
+        : cover(n, cls);
       var title = n.link
         ? '<a class="nlink" href="' + esc(n.link) + '" target="_blank" rel="noopener">' + fmt(n.title) + "</a>"
         : fmt(n.title);
       return '<article class="ncard' + (n.pin === true ? " pinned" : "") + '">' +
-        '<div class="nimg">' + img + "</div>" +
+        '<div class="nimg' + (n.image ? "" : " is-cover") + '">' + img + "</div>" +
         '<div class="nbody">' +
         '<p class="nmeta">' + (n.pin === true ? PIN : "") + '<span class="ntag ' + cls + '">' + esc(n.tag) + '</span><span class="date">' + esc(n.date) + "</span></p>" +
         "<h3>" + title + "</h3>" +
