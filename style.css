@@ -178,3 +178,5 @@ html{scroll-behavior:smooth}
 .plink{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:0;color:var(--sub);text-decoration:none;vertical-align:middle}
 .plink:hover{color:var(--navy);border-color:var(--navy)}
 .plink svg{width:14px;height:14px;fill:currentColor}
+.flink{color:#C3CDDB;text-decoration:none;border-bottom:1px solid rgba(195,205,219,.4)}
+.flink:hover{color:#fff;border-bottom-color:#fff}
